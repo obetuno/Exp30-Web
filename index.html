@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#303E90">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Exp30">
+  <meta name="description" content="Calculadora de experiência profissional em meses de 30 dias.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Exp30</title>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <img class="institutional-header" src="header_prefeitura.png" alt="Cabeçalho da Prefeitura">
+      <h1>Calculadora de Experiência Profissional</h1>
+      <p class="subtitle">Conversão de períodos em meses de 30 dias</p>
+    </header>
+
+    <section class="calculator" aria-label="Calculadora de período">
+      <form id="calculatorForm" novalidate>
+        <label for="startDate">Data inicial</label>
+        <input id="startDate" name="startDate" type="text" inputmode="numeric"
+               autocomplete="off" placeholder="DD/MM/AAAA" maxlength="10"
+               aria-describedby="errorMessage" required>
+
+        <label for="endDate" class="second-label">Data final</label>
+        <input id="endDate" name="endDate" type="text" inputmode="numeric"
+               autocomplete="off" placeholder="DD/MM/AAAA" maxlength="10"
+               aria-describedby="errorMessage" required>
+
+        <p id="errorMessage" class="error" role="alert" hidden></p>
+        <button type="submit">CALCULAR</button>
+      </form>
+
+      <section id="resultCard" class="result-card" aria-live="polite" hidden>
+        <h2>RESULTADO DO CÁLCULO</h2>
+        <p id="totalDays" class="total-days">0 dias</p>
+        <div class="separator"></div>
+        <div class="result-row">
+          <span>Meses completos</span>
+          <strong id="months">0</strong>
+        </div>
+        <div class="result-row remaining-row">
+          <span>Dias restantes</span>
+          <strong id="remainingDays">0</strong>
+        </div>
+        <p class="calculation-note">1 mês = 30 dias | Contagem inclusiva</p>
+      </section>
+
+      <p class="explanation">O cálculo considera o primeiro e o último dia do período.</p>
+    </section>
+
+    <footer>Exp30 version 1.0 - Comissão do Processo Seletivo 2026</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
